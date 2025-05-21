@@ -24,6 +24,33 @@ async function run() {
     try {
         // Connect the client to the server	(optional starting in v4.7)
         await client.connect();
+
+        const groupsCollection = client.db('groupDB').collection('groups');
+        const usersCollection = client.db('groupDB').collection('users');
+
+        // get all groups
+        app.get('/groups', async (req, res) => {
+            const result = await groupsCollection.find().toArray();
+            res.send(result);
+        });
+
+        // get groups by id
+        app.get('/groups/:id', async (req, res) => {
+            const id = req.params.id;
+            const query = { _id: new ObjectId(id) }
+            const result = await groupsCollection.findOne(query);
+            res.send(result);
+        })
+
+
+        // create groups
+        app.post('/groups', async (req, res) => {
+            const newGroup = req.body;
+            const result = await groupsCollection.insertOne(newGroup);
+            res.send(result);
+        })
+
+
         // Send a ping to confirm a successful connection
         await client.db("admin").command({ ping: 1 });
         console.log("Pinged your deployment. You successfully connected to MongoDB!");
@@ -34,11 +61,11 @@ async function run() {
 }
 run().catch(console.dir);
 
-
+// api method 
 app.get('/', (req, res) => {
-    res.send('Hello World! group')
+    res.send('Hello World!')
 })
 
 app.listen(port, () => {
-    console.log(`Example app listening on port ${port}`)
+    console.log(`Example app listening on port http://localhost:${port}/`)
 })
