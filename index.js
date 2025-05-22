@@ -1,7 +1,7 @@
 const express = require('express')
 const cors = require('cors');
 require('dotenv').config()
-const { MongoClient, ServerApiVersion } = require('mongodb');
+const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -26,7 +26,6 @@ async function run() {
         await client.connect();
 
         const groupsCollection = client.db('groupDB').collection('groups');
-        const usersCollection = client.db('groupDB').collection('users');
 
         // get all groups
         app.get('/groups', async (req, res) => {
@@ -50,6 +49,28 @@ async function run() {
             res.send(result);
         })
 
+        // update groups
+        app.put('/groups/:id', async (req, res) => {
+            const id = req.params.id;
+            const filter = { _id: new ObjectId(id) }
+            const options = { upsert: true };
+            const updatedGroup = req.body;
+            const updatedDoc = {
+                $set: updatedGroup
+            }
+            const result = await groupsCollection.updateOne(filter, updatedDoc, options);
+
+            res.send(result);
+        })
+
+        // delete groups
+        app.delete('/groups/:id', async (req, res) => {
+            const id = req.params.id;
+            const query = { _id: new ObjectId(id) }
+            const result = await groupsCollection.deleteOne(query);
+            res.send(result);
+
+        })
 
         // Send a ping to confirm a successful connection
         await client.db("admin").command({ ping: 1 });
