@@ -45,5 +45,4 @@ npm install
 ### 3. Setup .env File
 ### 4. Start the Server
 
-```bash
 nodemon index.js
