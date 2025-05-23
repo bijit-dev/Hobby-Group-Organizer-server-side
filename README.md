@@ -2,6 +2,8 @@
 
 This is the **server-side** of the Group Auth full-stack project. It is built using **Node.js**, **Express.js**, **MongoDB**, and uses **JWT** for secure authentication and route protection.
 
+#### [Api View](https://group-server-six.vercel.app/groups): https://group-server-six.vercel.app/groups
+
 ---
 
 ## 📁 Project Structure
@@ -41,3 +43,7 @@ cd b11a10-server-side-bijit-dev
 npm install
 
 ### 3. Setup .env File
+### 4. Start the Server
+
+```bash
+nodemon index.js
