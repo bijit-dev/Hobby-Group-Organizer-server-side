@@ -1,5 +1,10 @@
-node_modules
+node_modules/
 
 
 .vercel
-config.bat
+.env
+.env.*
+!.env.example
+!.env.template
+.vscode/*
+!.vscode/extensions.json
